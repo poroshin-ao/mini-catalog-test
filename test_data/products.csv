@@ -1,0 +1,6 @@
+id,name,category,price,stock,rating,reviews_count,created_at,image,promo
+101,Чайник Acme 1.7L,kitchen,2490,5,4.8,120,2025-03-01,/images/kettle.jpg,
+102,Фен Philips,beauty,3200,2,4.9,89,2025-04-10,/images/hairdryer.jpg,
+103,Утюг Tefal,kitchen,4100,10,4.5,203,2024-12-15,/images/iron.jpg,
+104,Пылесос Xiaomi,home,8990,1,4.7,55,2025-04-01,/images/vacuum.jpg,"Скидка 10%"
+105,Блендер Braun,kitchen,5200,0,4.3,72,2025-09-20,/images/blender.jpg,

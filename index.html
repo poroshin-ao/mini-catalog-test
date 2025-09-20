@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товаров</title>
+    <link rel="stylesheet" href="/css/style.min.css">
+</head>
+<body>
+<header>
+    <h1>Каталог товаров</h1>
+</header>
+
+<aside class="filters">
+    <input type="text" class="filters__search" placeholder="Поиск по названию...">
+    <select class="filters__category">
+        <option value="">Все категории</option>
+    </select>
+    <input type="number" class="filters__min" placeholder="Цена от">
+    <input type="number" class="filters__max" placeholder="Цена до">
+    <label>
+        <input type="checkbox" class="filters__in-stock"> Только в наличии
+    </label>
+    <select class="filters__sort">
+        <option value="default">Сортировка</option>
+        <option value="price_asc">Цена ↑</option>
+        <option value="price_desc">Цена ↓</option>
+        <option value="rating_desc">Рейтинг ↓</option>
+        <option value="date_desc">Новинки</option>
+    </select>
+</aside>
+
+<div id="comparison-container"></div>
+
+<main class="products-grid"></main>
+
+<footer class="pagination">
+    <button class="pagination__prev" disabled>←</button>
+    <span class="pagination__info">Страница 1 из 1</span>
+    <button class="pagination__next">→</button>
+</footer>
+
+<script src="/js/catalog.js"></script>
+<script src="/js/comparison.js"></script>
+</body>
+</html>

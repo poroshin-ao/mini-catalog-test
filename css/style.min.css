@@ -1,0 +1,413 @@
+/* ======================
+   :root — CSS переменные (аналог _variables.scss)
+   ====================== */
+
+:root {
+    --primary: #4a90e2;
+    --success: #2ecc71;
+    --warning: #f39c12;
+    --danger: #e74c3c;
+    --gray-light: #f4f4f4;
+    --gray: #ddd;
+    --gray-dark: #333;
+    --white: #fff;
+    --black: #000;
+
+    --border-radius: 8px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.15);
+
+    --font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ======================
+   Базовые стили (аналог _base.scss)
+   ====================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--gray-dark);
+    background-color: var(--gray-light);
+    padding: var(--spacing-md);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+button {
+    cursor: pointer;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--gray);
+    border-radius: var(--border-radius);
+    background: var(--white);
+    font-family: var(--font-main);
+    transition: all 0.2s;
+}
+
+button:hover {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+input,
+select {
+    padding: var(--spacing-sm);
+    border: 1px solid var(--gray);
+    border-radius: var(--border-radius);
+    font-family: var(--font-main);
+    font-size: 16px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+/* ======================
+   Карточки товаров (аналог _cards.scss)
+   ====================== */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-md);
+    margin: var(--spacing-lg) 0;
+}
+
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.product-card {
+    background: var(--white);
+    border: 1px solid var(--gray);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.product-card__image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.product-card__title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 var(--spacing-sm);
+    line-height: 1.3;
+}
+
+.product-card__badges {
+    min-height: 24px; /* резервируем высоту под 1-2 строки бейджей */
+    margin: var(--spacing-sm) 0;
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+}
+
+.product-card__price {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--primary);
+    margin: var(--spacing-sm) 0;
+}
+
+.product-card__rating {
+    color: var(--warning);
+    margin: var(--spacing-sm) 0;
+    font-weight: 500;
+}
+
+.product-card__stock {
+    font-size: 14px;
+    color: var(--gray-dark);
+    margin: var(--spacing-sm) 0;
+}
+
+.product-card__stock.out-of-stock {
+    color: var(--danger);
+    font-weight: 500;
+}
+
+.product-card__compare {
+    display: block;
+    margin-top: var(--spacing-md);
+}
+
+.product-card__compare input {
+    margin-right: var(--spacing-sm);
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-right: var(--spacing-sm);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.badge--new { background: var(--primary); }
+.badge--top { background: var(--success); }
+.badge--last { background: var(--warning); }
+.badge--deal { background: var(--danger); }
+
+/* ======================
+   Фильтры (аналог _filters.scss)
+   ====================== */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--white);
+    border-radius: var(--border-radius);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 480px) {
+    .filters {
+        flex-direction: column;
+    }
+}
+
+.filters__search,
+.filters__min,
+.filters__max {
+    flex: 1;
+    min-width: 150px;
+}
+
+.filters__category,
+.filters__sort {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filters__in-stock {
+    align-self: center;
+}
+
+/* ======================
+   Пагинация (аналог _pagination.scss)
+   ====================== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin: var(--spacing-xl) 0;
+    padding: var(--spacing-md);
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.pagination__prev,
+.pagination__next {
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.pagination__prev:disabled,
+.pagination__next:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination__info {
+    font-weight: 500;
+    color: var(--gray-dark);
+}
+
+/* ======================
+   Сравнение (аналог _comparison.scss)
+   ====================== */
+
+.comparison {
+    background: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius);
+    margin: var(--spacing-xl) 0;
+    box-shadow: var(--shadow-md);
+}
+
+.comparison h2 {
+    margin-bottom: var(--spacing-md);
+    color: var(--gray-dark);
+}
+
+.comparison__clear {
+    margin-top: var(--spacing-md);
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--spacing-md);
+}
+
+.comparison-table th,
+.comparison-table td {
+    border: 1px solid var(--gray);
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: center;
+}
+
+.comparison-table th {
+    background: var(--gray-light);
+    font-weight: 600;
+}
+
+.comparison-table td {
+    background: var(--white);
+}
+
+/* ======================
+   Отчёты (аналог _reports.scss)
+   ====================== */
+
+canvas {
+    display: block;
+    margin: var(--spacing-xl) auto;
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+#data-table {
+    margin: var(--spacing-xl) 0;
+}
+
+#data-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--spacing-md);
+}
+
+#data-table table th,
+#data-table table td {
+    border: 1px solid var(--gray);
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: center;
+}
+
+#data-table table th {
+    background: var(--gray-light);
+    font-weight: 600;
+}
+
+#download-json {
+    display: block;
+    margin: var(--spacing-lg) auto;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 16px;
+}
+
+/* ======================
+   Графики на HTML/CSS
+   ====================== */
+
+.chart-section {
+    background: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius);
+    margin: var(--spacing-xl) 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.chart-section h2 {
+    margin-bottom: var(--spacing-md);
+    color: var(--gray-dark);
+}
+
+/* Столбчатая диаграмма */
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--spacing-md);
+    height: 300px;
+    padding: var(--spacing-md);
+    background: #f9f9f9;
+    border-radius: var(--border-radius);
+}
+
+.bar-chart__bar {
+    flex: 1;
+    min-width: 40px;
+    background: var(--primary);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.bar-chart__bar:hover {
+    filter: brightness(1.1);
+}
+
+.bar-chart__label {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    white-space: nowrap;
+    color: var(--gray-dark);
+}
+
+.bar-chart__value {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--gray-dark);
+}
+
+/
+

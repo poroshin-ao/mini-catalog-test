@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Импорт товаров</title>
+</head>
+<body>
+<h1>Импорт товаров</h1>
+<form id="importForm" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".csv,.json" required>
+    <button type="submit">Загрузить</button>
+</form>
+<div id="message"></div>
+
+<script>
+    document.getElementById('importForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const res = await fetch('/api/import.php', {
+            method: 'POST',
+            body: formData
+        });
+        const result = await res.json();
+        const msgDiv = document.getElementById('message');
+        msgDiv.innerHTML = '';
+
+        if (!result.success) {
+            const p = document.createElement('p');
+            p.style.color = 'red';
+            p.textContent = 'Ошибка импорта';
+            msgDiv.appendChild(p);
+        } else if (result.success) {
+            const p = document.createElement('p');
+            p.style.color = 'green';
+            p.textContent = `Успешно импортировано ${result.count} товаров`;
+            msgDiv.appendChild(p);
+        }
+    });
+</script>
+</body>
+</html>
